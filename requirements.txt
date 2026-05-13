@@ -1,0 +1,14 @@
+# Visa Experience Fetcher Requirements
+# Python 3.8+ required
+
+# Browser automation
+playwright>=1.40.0
+
+# JSON handling (built-in, no external dependency needed)
+# datetime (built-in)
+# pathlib (built-in)
+
+# Development dependencies (optional)
+# pytest>=7.0.0
+# black>=23.0.0
+# flake8>=6.0.0
