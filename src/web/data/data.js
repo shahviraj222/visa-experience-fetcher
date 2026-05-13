@@ -1,7 +1,7 @@
 /**
  * Visa Interview Experiences Data
  * Auto-generated from scraper output
- * Last updated: 2026-05-12
+ * Last updated: 2026-05-13
  */
 
 const VISA_DATA = {
@@ -156,7 +156,7 @@ const VISA_DATA = {
   ]
 };
 
-// Make data available globally
+// Make data available globally for the app
 if (typeof window !== 'undefined') {
   window.VISA_DATA = VISA_DATA;
 }
