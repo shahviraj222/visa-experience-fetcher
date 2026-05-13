@@ -38,11 +38,15 @@ class VisaExperienceApp {
     }
 
     // Initialize data service
-    if (typeof VISA_DATA !== 'undefined') {
+    if (typeof VISA_DATA_NEW !== 'undefined') {
+      // Use new OCR data if available
+      dataService.initialize(VISA_DATA_NEW);
+    } else if (typeof VISA_DATA !== 'undefined') {
+      // Fallback to old data
       dataService.initialize(VISA_DATA);
     } else {
-      console.error('VISA_DATA not found');
-      this.renderError('Failed to load data');
+      console.error('No visa data found');
+      this.renderError('Failed to load visa data');
       return;
     }
 

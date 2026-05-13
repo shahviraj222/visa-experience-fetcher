@@ -7,15 +7,25 @@ import { escapeHtml, debounce, formatLocation } from '../utils/helpers.js';
 import { dataService } from '../services/dataService.js';
 
 /**
+ * Format consulate name for display
+ * @param {string} consulate - Raw consulate string
+ * @returns {string} Formatted consulate name
+ */
+function formatConsulate(consulate) {
+  if (!consulate || consulate === 'unknown' || consulate === 'all') return 'All Consulates';
+  return formatLocation(consulate);
+}
+
+/**
  * Create Filters HTML
  * @returns {string} HTML string
  */
 export function createFilters() {
-  const locations = dataService.getAvailableLocations();
+  const consulates = dataService.getAvailableConsulates();
   
-  const locationOptions = locations.map(loc => {
-    const label = loc === 'all' ? 'All Locations' : formatLocation(loc);
-    return `<option value="${escapeHtml(loc)}">${escapeHtml(label)}</option>`;
+  const consulateOptions = consulates.map(consulate => {
+    const label = consulate === 'all' ? 'All Consulates' : formatConsulate(consulate);
+    return `<option value="${escapeHtml(consulate)}">${escapeHtml(label)}</option>`;
   }).join('');
   
   return `
@@ -33,9 +43,9 @@ export function createFilters() {
           </div>
           
           <div class="filter">
-            <label class="filter__label" for="filter-location">Location:</label>
-            <select id="filter-location" class="filter__select" data-filter="location">
-              ${locationOptions}
+            <label class="filter__label" for="filter-consulate">Consulate:</label>
+            <select id="filter-consulate" class="filter__select" data-filter="consulate">
+              ${consulateOptions}
             </select>
           </div>
           
@@ -64,7 +74,7 @@ export function createFilters() {
 export function getFilterValues() {
   return {
     status: document.getElementById('filter-status')?.value || 'all',
-    location: document.getElementById('filter-location')?.value || 'all',
+    consulate: document.getElementById('filter-consulate')?.value || 'all',
     search: document.getElementById('filter-search')?.value || ''
   };
 }
@@ -79,9 +89,9 @@ export function setFilterValues(filters = {}) {
     if (statusSelect) statusSelect.value = filters.status;
   }
   
-  if (filters.location) {
-    const locationSelect = document.getElementById('filter-location');
-    if (locationSelect) locationSelect.value = filters.location;
+  if (filters.consulate) {
+    const consulateSelect = document.getElementById('filter-consulate');
+    if (consulateSelect) consulateSelect.value = filters.consulate;
   }
   
   if (filters.search !== undefined) {
@@ -97,7 +107,7 @@ export function setFilterValues(filters = {}) {
  */
 export function onFilterChange(callback) {
   const statusSelect = document.getElementById('filter-status');
-  const locationSelect = document.getElementById('filter-location');
+  const consulateSelect = document.getElementById('filter-consulate');
   const searchInput = document.getElementById('filter-search');
   
   // Debounced search handler
@@ -112,13 +122,13 @@ export function onFilterChange(callback) {
   
   // Attach listeners
   statusSelect?.addEventListener('change', handleSelectChange);
-  locationSelect?.addEventListener('change', handleSelectChange);
+  consulateSelect?.addEventListener('change', handleSelectChange);
   searchInput?.addEventListener('input', debouncedSearch);
   
   // Return cleanup function
   return () => {
     statusSelect?.removeEventListener('change', handleSelectChange);
-    locationSelect?.removeEventListener('change', handleSelectChange);
+    consulateSelect?.removeEventListener('change', handleSelectChange);
     searchInput?.removeEventListener('input', debouncedSearch);
   };
 }
@@ -127,5 +137,5 @@ export function onFilterChange(callback) {
  * Reset all filters to default
  */
 export function resetFilters() {
-  setFilterValues({ status: 'all', location: 'all', search: '' });
+  setFilterValues({ status: 'all', consulate: 'all', search: '' });
 }
